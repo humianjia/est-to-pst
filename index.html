@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EST / PST Time Atelier</title>
+    <meta
+      name="description"
+      content="A minimalist EST / PST time workspace with live conversion, dual clocks, a lookup chart, and meeting planning."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="panel hero reveal" style="--delay: 0s">
+        <div class="hero-strip">
+          <span class="eyebrow">Coastline Utility</span>
+          <span class="live-pill" id="offset-pill">EDT ↔ PDT · 3 hours</span>
+        </div>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="hero-kicker">EST / PST Time Atelier</p>
+            <h1>One page for<br />East and West Coast time.</h1>
+            <p class="hero-text">
+              Live conversion, dual clocks, a lookup chart, and meeting planning in one
+              restrained workspace. Quiet visually, immediate interactively.
+            </p>
+            <div class="hero-tags">
+              <span>Live conversion</span>
+              <span>Day rollover</span>
+              <span>Copy ready</span>
+              <span>Desktop friendly</span>
+            </div>
+          </div>
+          <div class="hero-figure">
+            <div class="hero-number">03</div>
+            <p class="hero-caption">
+              hours between<br />
+              New York &amp; Los Angeles
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="tools-grid">
+        <article class="panel converter reveal" style="--delay: 0.08s">
+          <div class="panel-head">
+            <div>
+              <span class="panel-index">01</span>
+              <h2>Live EST ↔ PST Converter</h2>
+            </div>
+            <p>Enter a date and time to instantly see the matching time on the other coast, with day rollover noted automatically.</p>
+          </div>
+
+          <div class="converter-layout">
+            <div class="converter-form">
+              <label class="field">
+                <span>Date</span>
+                <input id="converter-date" type="date" />
+              </label>
+
+              <div class="time-stack">
+                <span class="field-label">Time</span>
+                <div class="time-fields">
+                  <label class="field time-field">
+                    <span>Hour</span>
+                    <input
+                      id="converter-hour"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="2"
+                      value="09"
+                    />
+                  </label>
+                  <span class="time-colon">:</span>
+                  <label class="field time-field">
+                    <span>Min</span>
+                    <input
+                      id="converter-minute"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="2"
+                      value="30"
+                    />
+                  </label>
+                  <div class="segmented" id="ampm-group" aria-label="AM PM toggle">
+                    <button class="is-active" data-ampm="AM" type="button">AM</button>
+                    <button data-ampm="PM" type="button">PM</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <span class="field-label">Direction</span>
+                <div class="segmented direction-switch" id="direction-group">
+                  <button class="is-active" data-direction="EST_TO_PST" type="button">
+                    EST → PST
+                  </button>
+                  <button data-direction="PST_TO_EST" type="button">PST → EST</button>
+                </div>
+              </div>
+
+              <div class="inline-actions">
+                <button class="ghost-button" id="now-button" type="button">Use current time</button>
+                <span class="micro-note" id="converter-source-note">
+                  Input is interpreted in EST / EDT
+                </span>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <span class="result-eyebrow">Output</span>
+              <div class="result-meta">
+                <span id="converter-target-label">PST / PDT</span>
+                <span id="converter-target-city">Los Angeles</span>
+              </div>
+              <div class="result-time" id="converter-result-time">06:30 AM</div>
+              <div class="result-date" id="converter-result-date">Fri, Jun 05, 2026</div>
+              <div class="result-footer">
+                <span class="day-chip" id="converter-day-note">Same day</span>
+                <button class="ghost-button" id="copy-conversion" type="button">
+                  Copy result
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel clocks reveal" style="--delay: 0.16s">
+          <div class="panel-head">
+            <div>
+              <span class="panel-index">02</span>
+              <h2>What time is it now?</h2>
+            </div>
+            <p>Both zones update in real time. Click a time card to copy it. Great as a desktop reference.</p>
+          </div>
+
+          <div class="clocks-grid">
+            <button class="clock-card" id="est-clock-card" type="button">
+              <span class="clock-city">New York</span>
+              <span class="clock-zone" id="est-zone-label">EDT</span>
+              <span class="clock-time" id="est-time">--:--:--</span>
+              <span class="clock-date" id="est-date">--</span>
+            </button>
+
+            <button class="clock-card" id="pst-clock-card" type="button">
+              <span class="clock-city">Los Angeles</span>
+              <span class="clock-zone" id="pst-zone-label">PDT</span>
+              <span class="clock-time" id="pst-time">--:--:--</span>
+              <span class="clock-date" id="pst-date">--</span>
+            </button>
+          </div>
+
+          <div class="clock-toolbar">
+            <span class="micro-note" id="clock-offset">3-hour difference</span>
+            <div class="toolbar-actions">
+              <button class="ghost-button" id="copy-est" type="button">Copy ET</button>
+              <button class="ghost-button" id="copy-pst" type="button">Copy PT</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel chart reveal" style="--delay: 0.24s">
+          <div class="panel-head">
+            <div>
+              <span class="panel-index">03</span>
+              <h2>Quick Conversion Chart</h2>
+            </div>
+            <p>Search by 9am, 09:30, or 21:00. Click any row to copy the full mapping.</p>
+          </div>
+
+          <div class="chart-toolbar">
+            <label class="field search-field">
+              <span>Quick search</span>
+              <input id="chart-search" type="text" placeholder="e.g. 9am / 09:30 / 21:00" />
+            </label>
+            <span class="micro-note">The current ET half-hour is highlighted</span>
+          </div>
+
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>ET</th>
+                  <th>PT</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody id="chart-body"></tbody>
+            </table>
+          </div>
+
+          <p class="panel-tip">
+            Early ET hours can roll back to the previous PT day, so the table labels those cases automatically.
+          </p>
+        </article>
+
+        <article class="panel planner reveal" style="--delay: 0.32s">
+          <div class="panel-head">
+            <div>
+              <span class="panel-index">04</span>
+              <h2>Cross-Time-Zone Meeting Planner</h2>
+            </div>
+            <p>Drag the slider to see whether ET and PT are both within working hours, then copy a ready-to-send invite line.</p>
+          </div>
+
+          <div class="planner-range-wrap">
+            <div class="range-labels">
+              <span>06:00 AM</span>
+              <span id="planner-inline-time">12:00 PM ET</span>
+              <span>11:00 PM</span>
+            </div>
+            <input
+              id="planner-range"
+              class="planner-range"
+              type="range"
+              min="360"
+              max="1380"
+              step="30"
+              value="720"
+            />
+          </div>
+
+          <div class="meeting-cards" id="meeting-cards">
+            <div class="meeting-card" id="planner-et-card">
+              <span class="meeting-zone">ET</span>
+              <strong class="meeting-time" id="planner-et-time">12:00 PM</strong>
+              <span class="meeting-state" id="planner-et-state">Within working hours</span>
+            </div>
+            <div class="meeting-card" id="planner-pt-card">
+              <span class="meeting-zone">PT</span>
+              <strong class="meeting-time" id="planner-pt-time">09:00 AM</strong>
+              <span class="meeting-state" id="planner-pt-state">Within working hours</span>
+            </div>
+            <div class="meeting-card is-hidden" id="planner-third-card">
+              <span class="meeting-zone">CT</span>
+              <strong class="meeting-time" id="planner-ct-time">11:00 AM</strong>
+              <span class="meeting-state" id="planner-ct-state">Within working hours</span>
+            </div>
+          </div>
+
+          <div class="planner-bands">
+            <div class="band-card">
+              <span>Standard overlap window</span>
+              <strong>12:00 PM - 05:00 PM ET / 09:00 AM - 02:00 PM PT</strong>
+            </div>
+            <div class="band-card">
+              <span>Common early meeting band</span>
+              <strong>09:00 AM - 12:00 PM ET / 06:00 AM - 09:00 AM PT</strong>
+            </div>
+          </div>
+
+          <div class="slot-block">
+            <div class="slot-head">
+              <span>Recommended slots</span>
+              <span class="micro-note">Based on standard 9:00 AM - 5:00 PM working hours in both zones</span>
+            </div>
+            <div class="slot-list" id="planner-best-slots"></div>
+          </div>
+
+          <div class="planner-actions">
+            <button class="solid-button" id="copy-invite" type="button">Copy invite line</button>
+            <button class="ghost-button" id="toggle-third-zone" type="button">
+              Add CST zone
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
